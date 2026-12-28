@@ -62,7 +62,7 @@ class Conference extends Model
                 if ($dataId) {
                     $img->setAttribute(
                         'src',
-                        Storage::disk('s3')->url($dataId)
+                        Storage::disk('public')->url($dataId)
                     );
                 }
             }

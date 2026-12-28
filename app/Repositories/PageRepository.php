@@ -48,18 +48,25 @@ class PageRepository
 
   public function getConferencesPages(bool $published = true): Collection
   {
-    $pages = Page::with('conference')->conferences()->when($published, function (Builder $query) {
-      $query->published();
-    })->orderByDesc('date_from')->get();
-
-    return $pages;
+    return Page::query()
+      ->with('conference')
+      ->conferences()
+      ->when($published, fn(Builder $query) => $query->published())
+      ->leftJoin('conferences', 'conferences.page_id', '=', 'pages.id')
+      ->orderByDesc('conferences.date_from')
+      ->select('pages.*')
+      ->get();
   }
 
   public function getCallForPapersPages(bool $published = true): Collection
   {
     $pages = Page::with('callForPapers')->callForPapersPages()->when($published, function (Builder $query) {
       $query->published();
-    })->orderByDesc('submission_deadline')->get();
+    })
+      ->leftJoin('call_for_papers', 'call_for_papers.page_id', '=', 'pages.id')
+      ->orderByDesc('submission_deadline')
+      ->select('pages.*')
+      ->get();
 
     return $pages;
   }
