@@ -39,6 +39,10 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.SSH_KEY }}
 
+      # 5. Verify SSH agent keys
+      - name: Verify SSH agent keys
+        run: ssh-add -l
+
       # 6. Deploy files
       - name: Deploy files via rsync
         run: |
