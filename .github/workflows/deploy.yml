@@ -71,10 +71,7 @@ jobs:
           $PHP83 $(command -v composer) install --no-dev --optimize-autoloader
 
           # Set proper permissions
-          sudo chown -R ${{ vars.SSH_USER }}:www-data ${{ vars.APP_DIR }}
-          sudo chmod -R 775 storage bootstrap/cache
-
-          sudo -u www-data $PHP83 artisan migrate --force
+          $PHP83 artisan migrate --force
 
           $PHP83 artisan config:clear
           $PHP83 artisan route:clear
@@ -83,6 +80,4 @@ jobs:
           $PHP83 artisan config:cache
           $PHP83 artisan route:cache
           $PHP83 artisan view:cache
-
-          $PHP83 artisan storage:link
           EOF
