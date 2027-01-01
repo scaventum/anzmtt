@@ -65,21 +65,24 @@ jobs:
           set -e
           cd ${{ vars.APP_DIR }}
 
-          composer install --no-dev --optimize-autoloader
+          PHP83=/opt/cpanel/ea-php83/root/usr/bin/php
+          $PHP83 -v
 
-           # Set proper permissions
+          $PHP83 $(command -v composer) install --no-dev --optimize-autoloader
+
+          # Set proper permissions
           sudo chown -R ${{ vars.SSH_USER }}:www-data ${{ vars.APP_DIR }}
           sudo chmod -R 775 storage bootstrap/cache
 
-          sudo -u www-data php artisan migrate --force
+          sudo -u www-data $PHP83 artisan migrate --force
 
-          php artisan config:clear
-          php artisan route:clear
-          php artisan view:clear
+          $PHP83 artisan config:clear
+          $PHP83 artisan route:clear
+          $PHP83 artisan view:clear
 
-          php artisan config:cache
-          php artisan route:cache
-          php artisan view:cache
+          $PHP83 artisan config:cache
+          $PHP83 artisan route:cache
+          $PHP83 artisan view:cache
 
-          php artisan storage:link
+          $PHP83 artisan storage:link
           EOF
