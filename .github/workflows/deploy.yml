@@ -46,7 +46,7 @@ jobs:
       # 6. Deploy files
       - name: Deploy files via rsync
         run: |
-          rsync -az --delete \
+          rsync -az  \
             --exclude=".git" \
             --exclude=".github" \
             --exclude="node_modules" \
@@ -55,13 +55,13 @@ jobs:
             --exclude=".env" \
             -e "ssh -o StrictHostKeyChecking=no" \
             ./ \
-            ${{ secrets.SSH_USER }}@${{ vars.HOST }}:${{ vars.APP_DIR }}
+            ${{ vars.SSH_USER }}@${{ vars.HOST }}:${{ vars.APP_DIR }}
 
       # 7. Laravel production commands
       - name: Run Laravel commands on server
         run: |
           ssh -o StrictHostKeyChecking=no \
-            ${{ secrets.SSH_USER }}@${{ vars.HOST }} << 'EOF'
+            ${{ vars.SSH_USER }}@${{ vars.HOST }} << 'EOF'
 
           set -e
           cd ${{ vars.APP_DIR }}
@@ -69,7 +69,7 @@ jobs:
           composer install --no-dev --optimize-autoloader
 
            # Set proper permissions
-          sudo chown -R ${{ secrets.SSH_USER }}:www-data ${{ vars.APP_DIR }}
+          sudo chown -R ${{ vars.SSH_USER }}:www-data ${{ vars.APP_DIR }}
           sudo chmod -R 775 storage bootstrap/cache
 
           sudo -u www-data php artisan migrate --force
