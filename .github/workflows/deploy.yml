@@ -44,7 +44,7 @@ jobs:
         run: ssh-add -l
 
       # 6. Deploy files
-      - name: Deploy files via rsync
+      - name: Deploy files via tar
         run: |
           tar -czf - \
             --exclude=".git" \
@@ -55,7 +55,7 @@ jobs:
             --exclude=".env" \
             -C . . \
           | ssh -o BatchMode=yes -o StrictHostKeyChecking=no ${{ vars.SSH_USER }}@${{ vars.HOST }} "tar -xzf - -C ${{ vars.APP_DIR }}" \
-          | cp -rf ${{ vars.APP_DIR }}/public/. ${{ vars.APP_DIR }}/public_html/
+          cp -rf ${{ vars.APP_DIR }}/public/. ${{ vars.APP_DIR }}/public_html/
 
       # 7. Laravel production commands
       - name: Run Laravel commands on server
